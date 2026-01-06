@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transcript-cli"
+version = "0.1.0"
+description = "CLI tool to extract transcripts from videos and export Markdown."
+requires-python = ">=3.12"
+dependencies = [
+  "faster-whisper>=1.2.0",
+  "ffmpeg-python>=0.2.0",
+  "imageio-ffmpeg>=0.6.0",
+  "rich>=13.0.0",
+  "typer>=0.9.0",
+  "yt-dlp>=2024.0.0",
+]
+
+[project.scripts]
+transcript = "transcript_cli.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
